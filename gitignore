@@ -1,0 +1,20 @@
+# Godot
+.import/
+*.import
+*.bak
+*.tmp
+.fscache/
+.godot/
+
+# Build
+bin/
+build/
+export/
+*.apk
+*.aab
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

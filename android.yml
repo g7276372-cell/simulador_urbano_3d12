@@ -1,0 +1,27 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: abarichello/setup-godot@v2
+        with:
+          version: 4.4.0-stable
+          mono: false
+
+      - name: Export APK
+        run: godot --headless --export-debug "Android" build/app.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulador-f0-apk
+          path: build/app.apk
